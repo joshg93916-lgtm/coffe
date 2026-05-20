@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMOBA - Espacio & Café</title>
+    <meta name="description" content="AMOBA - Espacio & Café. Un lugar premium para disfrutar del mejor café y repostería en San Pedro Garza García, N.L.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Top Glow Effect -->
+    <div class="glow-effect"></div>
+
+    <!-- Header & Navigation -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <span class="logo-text">AMOBA</span>
+                <span class="logo-subtext">ESPACIO & CAFÉ</span>
+            </div>
+            
+            <nav class="nav-tabs">
+                <button class="tab-btn active" id="tab-inicio" onclick="switchTab('inicio')">Inicio</button>
+                <button class="tab-btn" id="tab-menu" onclick="switchTab('menu')">Menú</button>
+                <button class="tab-btn" id="tab-contactos" onclick="switchTab('contactos')">Contactos</button>
+            </nav>
+
+            <div class="header-actions">
+                <button class="cart-toggle-btn" onclick="toggleCart(true)" aria-label="Ver carrito">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-badge" id="cart-badge-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="content-container">
+
+        <!-- SECTION: INICIO (HOME) -->
+        <section id="sec-inicio" class="tab-section active">
+            <div class="hero-section" style="background-image: linear-gradient(rgba(15, 10, 6, 0.75), rgba(15, 10, 6, 0.95)), url('images/hero_background.png');">
+                <div class="hero-content">
+                    <div class="status-badge" id="live-status-badge">
+                        <span class="status-dot"></span>
+                        <span class="status-text">Cargando...</span>
+                    </div>
+                    <h1>El arte del café, el valor del espacio.</h1>
+                    <p class="hero-subtitle">Un rincón diseñado para desconectar, crear y disfrutar de especialidades excepcionales en el corazón de San Pedro.</p>
+                    
+                    <div class="rating-box">
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star-half-stroke"></i>
+                        </div>
+                        <span class="rating-value">4.7</span>
+                        <span class="reviews-count">(174 opiniones)</span>
+                    </div>
+
+                    <div class="hero-actions-row">
+                        <button class="btn btn-primary" onclick="switchTab('menu')">Explorar Menú <i class="fa-solid fa-arrow-right"></i></button>
+                        <button class="btn btn-secondary" onclick="switchTab('contactos')">Cómo Llegar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Info Grid -->
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-icon"><i class="fa-solid fa-mug-hot"></i></div>
+                    <h3>Café de Especialidad</h3>
+                    <p>Granos seleccionados con perfiles de tostado únicos y métodos de extracción artesanales.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon"><i class="fa-solid fa-couch"></i></div>
+                    <h3>Espacio Confortable</h3>
+                    <p>Diseño premium pensado para coworking, reuniones o simplemente leer con calma.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon"><i class="fa-solid fa-utensils"></i></div>
+                    <h3>Servicios Disponibles</h3>
+                    <div class="services-tags">
+                        <span class="tag"><i class="fa-solid fa-shop"></i> Aquí</span>
+                        <span class="tag"><i class="fa-solid fa-bag-shopping"></i> Para llevar</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Promotional Banner -->
+            <div class="promo-banner">
+                <div class="promo-content">
+                    <span class="promo-tag">Experiencia AMOBA</span>
+                    <h2>¿Trabajando desde fuera?</h2>
+                    <p>Contamos con internet de alta velocidad, conexiones en cada mesa y la atmósfera perfecta para potenciar tu productividad mientras disfrutas de tu bebida favorita.</p>
+                </div>
+                <div class="promo-price-badge">
+                    <span class="price-label">Consumo Promedio</span>
+                    <span class="price-val">$100 – $200</span>
+                    <span class="price-currency">MXN por persona</span>
+                </div>
+            </div>
+
+            <!-- Reviews Section -->
+            <div class="reviews-section">
+                <div class="section-title-wrapper">
+                    <span class="reviews-section-subtitle">Comunidad AMOBA</span>
+                    <h2 class="reviews-section-title">Lo que dicen nuestros clientes</h2>
+                </div>
+                
+                <div class="reviews-grid">
+                    <!-- Review 1: Mildred Oderay -->
+                    <div class="review-card">
+                        <div class="review-card-header">
+                            <div class="reviewer-avatar">MO</div>
+                            <div class="reviewer-meta">
+                                <h4>Mildred Oderay</h4>
+                                <div class="review-stats">
+                                    <span class="review-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
+                                    <span class="review-time">Hace 5 meses</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="review-text">"Amoba es ese café al que siempre vuelves. Mi favorito es el americano —simple, bien hecho y deli— aunque la verdad aquí siempre vale la pena salirse de lo seguro y probar las bebidas de temporada. Son muy originales, bien pensadas y de esas que te sorprenden desde el primer sorbo."</p>
+                        <div class="review-tags">
+                            <span class="r-tag"><i class="fa-solid fa-comment"></i> 5 opiniones</span>
+                            <span class="r-tag"><i class="fa-solid fa-image"></i> 11 fotos</span>
+                        </div>
+                    </div>
+
+                    <!-- Review 2: Bernardo Ruiz -->
+                    <div class="review-card">
+                        <div class="review-card-header">
+                            <div class="reviewer-avatar gold-border">BR</div>
+                            <div class="reviewer-meta">
+                                <h4>Bernardo Ruiz</h4>
+                                <div class="reviewer-badge"><i class="fa-solid fa-medal"></i> Local Guide</div>
+                                <div class="review-stats">
+                                    <span class="review-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
+                                    <span class="review-time">Hace 3 meses</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="review-text">"El espacio está super cozy. Me gustó el concepto, los visuales y el branding del lugar. De bebidas pedimos matcha raspberry. Estaba rico. 100% volvería a probar algo de la barra de espresso. Mientras tanto, ya tienen un 10."</p>
+                        <div class="review-scores-grid">
+                            <div class="score-pill"><span>Comida</span><strong>5/5</strong></div>
+                            <div class="score-pill"><span>Servicio</span><strong>5/5</strong></div>
+                            <div class="score-pill"><span>Ambiente</span><strong>5/5</strong></div>
+                        </div>
+                        <div class="review-tags">
+                            <span class="r-tag"><i class="fa-solid fa-comment"></i> 83 opiniones</span>
+                            <span class="r-tag"><i class="fa-solid fa-image"></i> 267 fotos</span>
+                        </div>
+                    </div>
+
+                    <!-- Review 3: Carolyn Barba -->
+                    <div class="review-card">
+                        <div class="review-card-header">
+                            <div class="reviewer-avatar gold-border">CB</div>
+                            <div class="reviewer-meta">
+                                <h4>Carolyn Barba</h4>
+                                <div class="reviewer-badge"><i class="fa-solid fa-medal"></i> Local Guide</div>
+                                <div class="review-stats">
+                                    <span class="review-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
+                                    <span class="review-time">Hace 6 meses</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="review-text">"Todo delicioso, súper cómodo y muy buen café! Probamos el avocado toast y el bagel salmon y delicioso! Además un chai latte y un pecan pie iced latte con tiramisú (por temporada, al parecer) y muy bueno todo. Sólo que cuando se llena puede llegar a ser algo ruidoso, pero de ahí en fuera, 10/10 🤍"</p>
+                        <div class="review-scores-grid">
+                            <div class="score-pill"><span>Comida</span><strong>5/5</strong></div>
+                            <div class="score-pill"><span>Servicio</span><strong>5/5</strong></div>
+                            <div class="score-pill"><span>Ambiente</span><strong>4/5</strong></div>
+                        </div>
+                        <div class="review-tags">
+                            <span class="r-tag"><i class="fa-solid fa-comment"></i> 20 opiniones</span>
+                            <span class="r-tag"><i class="fa-solid fa-image"></i> 43 fotos</span>
+                        </div>
+                    </div>
+
+                    <!-- Review 4: Adrián Rdz -->
+                    <div class="review-card">
+                        <div class="review-card-header">
+                            <div class="reviewer-avatar gold-border">AR</div>
+                            <div class="reviewer-meta">
+                                <h4>Adrián Rdz</h4>
+                                <div class="reviewer-badge"><i class="fa-solid fa-medal"></i> Local Guide</div>
+                                <div class="review-stats">
+                                    <span class="review-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></span>
+                                    <span class="review-time">Hace 6 meses</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="review-text">"Café bonito y pequeño. El servicio es muy amable y rápido. El matcha no es endulzado lo cual es un plus y el americano está bien. Tiene música de ambiente pero al menos en esta visita era un poco alta y dificultaba conversar. Estaría bien que se habilite el segundo piso para mayor espacio."</p>
+                        <div class="review-scores-grid">
+                            <div class="score-pill"><span>Comida</span><strong>5/5</strong></div>
+                            <div class="score-pill"><span>Servicio</span><strong>5/5</strong></div>
+                            <div class="score-pill"><span>Ambiente</span><strong>3/5</strong></div>
+                        </div>
+                        <div class="review-tags">
+                            <span class="r-tag"><i class="fa-solid fa-comment"></i> 149 opiniones</span>
+                            <span class="r-tag"><i class="fa-solid fa-image"></i> 94 fotos</span>
+                        </div>
+                    </div>
+
+                    <!-- Review 5: Daniela Marvil -->
+                    <div class="review-card">
+                        <div class="review-card-header">
+                            <div class="reviewer-avatar">DM</div>
+                            <div class="reviewer-meta">
+                                <h4>Daniela Marvil</h4>
+                                <div class="review-stats">
+                                    <span class="review-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
+                                    <span class="review-time">Hace 8 meses</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="review-text">"mi café favorito en mty! excelente servicio, café super rico y el lugar suuuuper cool. Si les puedo dar una recomendación: pidan un coldbrew tonic con jarabe de cardamomo 🤞🏼❣️"</p>
+                        <div class="review-scores-grid">
+                            <div class="score-pill"><span>Comida</span><strong>5/5</strong></div>
+                            <div class="score-pill"><span>Servicio</span><strong>5/5</strong></div>
+                            <div class="score-pill"><span>Ambiente</span><strong>5/5</strong></div>
+                        </div>
+                        <div class="review-tags">
+                            <span class="r-tag"><i class="fa-solid fa-comment"></i> 6 opiniones</span>
+                            <span class="r-tag"><i class="fa-solid fa-image"></i> 17 fotos</span>
+                        </div>
+                    </div>
+
+                    <!-- Review 6: Cynthia Martínez Maldonado -->
+                    <div class="review-card">
+                        <div class="review-card-header">
+                            <div class="reviewer-avatar">CM</div>
+                            <div class="reviewer-meta">
+                                <h4>Cynthia Martínez M.</h4>
+                                <div class="review-stats">
+                                    <span class="review-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
+                                    <span class="review-time">Hace 8 meses</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="review-text">"me encanta que tienen eventos de arte, bebidas de temporada y el espacio esta perfecto para trabajar!! mi favorito personalmente el espresso tonic con jarabe de cardamomo o el moreno shakeado 😍"</p>
+                        <div class="review-scores-grid">
+                            <div class="score-pill"><span>Comida</span><strong>5/5</strong></div>
+                            <div class="score-pill"><span>Servicio</span><strong>5/5</strong></div>
+                            <div class="score-pill"><span>Ambiente</span><strong>5/5</strong></div>
+                        </div>
+                        <div class="review-tags">
+                            <span class="r-tag"><i class="fa-solid fa-comment"></i> 3 opiniones</span>
+                            <span class="r-tag"><i class="fa-solid fa-image"></i> 5 fotos</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: MENU -->
+        <section id="sec-menu" class="tab-section">
+            <div class="section-header">
+                <h2>Nuestro Menú</h2>
+                <p>Elige tus favoritos de nuestra barra de especialidad y cocina.</p>
+                
+                <div class="menu-categories" id="menu-categories">
+                    <button class="cat-btn active" onclick="filterMenu('todos')">Todos</button>
+                    <button class="cat-btn" onclick="filterMenu('calientes')">Calientes</button>
+                    <button class="cat-btn" onclick="filterMenu('frios')">Fríos</button>
+                    <button class="cat-btn" onclick="filterMenu('metodos')">Métodos</button>
+                    <button class="cat-btn" onclick="filterMenu('leches')">Extras / Leches</button>
+                </div>
+            </div>
+
+            <!-- Menu Grid -->
+            <div class="menu-grid" id="menu-items-container">
+                <!-- JavaScript will populate items here -->
+            </div>
+        </section>
+
+        <!-- SECTION: CONTACTOS -->
+        <section id="sec-contactos" class="tab-section">
+            <div class="contact-layout">
+                <div class="contact-info-panel">
+                    <h2>Ubicación & Horarios</h2>
+                    <p class="contact-desc">Visítanos o ponte en contacto con nosotros. Estamos listos para recibirte.</p>
+
+                    <div class="contact-details-list">
+                        <div class="contact-detail-item">
+                            <div class="c-icon"><i class="fa-solid fa-location-dot"></i></div>
+                            <div class="c-text">
+                                <h4>Dirección</h4>
+                                <p>Río Guadalquivir 320-Local G14, Del Valle, 66220 San Pedro Garza García, N.L.</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-detail-item">
+                            <div class="c-icon"><i class="fa-solid fa-clock"></i></div>
+                            <div class="c-text">
+                                <h4>Horario de Atención</h4>
+                                <p>Lunes a Domingo: 8:30 AM – 7:50 PM</p>
+                                <div class="schedule-status-box">
+                                    <span class="status-indicator-light" id="schedule-indicator-light"></span>
+                                    <span class="status-indicator-text" id="schedule-indicator-text">Verificando...</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="contact-detail-item">
+                            <div class="c-icon"><i class="fa-solid fa-phone"></i></div>
+                            <div class="c-text">
+                                <h4>Línea Telefónica</h4>
+                                <p><a href="tel:+528115376470" class="phone-link">81 1537 6470</a></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/amoba_mx?igsh=OWVpNWw1dGhrYmJx" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://wa.me/528115376470" target="_blank" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div class="contact-map-panel">
+                    <!-- Glassmorphic Map Placeholder with High-End Styling -->
+                    <div class="map-placeholder">
+                        <div class="map-glow"></div>
+                        <div class="map-inner">
+                            <div class="map-marker">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <span class="pulse"></span>
+                            </div>
+                            <div class="map-card-popup">
+                                <strong>AMOBA Espacio & Café</strong>
+                                <span>Río Guadalquivir 320-Local G14</span>
+                                <a href="https://maps.google.com/?q=AMOBA+Espacio+Café+Río+Guadalquivir+320" target="_blank" class="map-btn">
+                                    Abrir en Google Maps <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-bottom">
+            <p>&copy; 2026 AMOBA - Espacio & Café. Todos los derechos reservados.</p>
+            <p class="footer-credits">Diseñado con ❤️ para una experiencia de café excepcional.</p>
+        </div>
+    </footer>
+
+    <!-- SHOPPING CART DRAWER (GLASSMORPHIC SIDE PANEL) -->
+    <div class="cart-overlay" id="cart-overlay" onclick="toggleCart(false)"></div>
+    
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3>Tu Pedido</h3>
+            <button class="close-cart-btn" onclick="toggleCart(false)" aria-label="Cerrar carrito">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="cart-content">
+            <!-- Empty state -->
+            <div class="cart-empty-state" id="cart-empty">
+                <i class="fa-solid fa-mug-hot"></i>
+                <p>Tu carrito está vacío.</p>
+                <p class="empty-sub">¡Agrega algunos de nuestros deliciosos cafés del menú para comenzar!</p>
+                <button class="btn btn-primary btn-sm" onclick="switchTab('menu'); toggleCart(false);">Ver Menú</button>
+            </div>
+
+            <!-- Cart Items List -->
+            <div class="cart-items" id="cart-items-list">
+                <!-- Dynamic cart items will go here -->
+            </div>
+        </div>
+
+        <!-- Cart Footer -->
+        <div class="cart-footer" id="cart-summary-footer" style="display: none;">
+            <div class="order-type-selection">
+                <label for="order-type">¿Cómo lo prefieres?</label>
+                <select id="order-type" class="custom-select">
+                    <option value="dine-in">Para consumir aquí</option>
+                    <option value="takeaway" selected>Para llevar</option>
+                </select>
+            </div>
+
+            <div class="price-summary">
+                <div class="summary-line">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal">$0.00 MXN</span>
+                </div>
+                <div class="summary-line total-line">
+                    <span>Total</span>
+                    <span id="cart-total">$0.00 MXN</span>
+                </div>
+            </div>
+
+            <div class="cart-checkout-actions">
+                <button class="btn btn-whatsapp" onclick="checkout('whatsapp')">
+                    <i class="fa-brands fa-whatsapp"></i> Pedir por WhatsApp
+                </button>
+                <button class="btn btn-call" onclick="checkout('call')">
+                    <i class="fa-solid fa-phone"></i> Llamar y Pedir
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FLOATING CART ACTION BUTTON -->
+    <div class="floating-action-container" id="floating-menu-container">
+        <!-- Floating Options Menu -->
+        <div class="floating-menu-options" id="floating-menu-options">
+            <div class="floating-menu-header">¿Cómo deseas pedir?</div>
+            <button class="menu-opt-btn opt-whatsapp" onclick="checkoutDirect('whatsapp')">
+                <i class="fa-brands fa-whatsapp"></i> Enviar WhatsApp
+            </button>
+            <button class="menu-opt-btn opt-call" onclick="checkoutDirect('call')">
+                <i class="fa-solid fa-phone"></i> Llamar Directo
+            </button>
+            <button class="menu-opt-btn opt-cart" onclick="openCartDirect()">
+                <i class="fa-solid fa-bag-shopping"></i> Editar Carrito
+            </button>
+        </div>
+        <div class="floating-tooltip" id="floating-tooltip">¡Haz tu pedido aquí! ☕</div>
+        <button class="floating-cart-btn" id="floating-main-btn" onclick="handleFloatingClick()" aria-label="Opciones de pedido">
+            <i class="fa-brands fa-whatsapp" id="floating-main-icon"></i>
+            <span class="badge" id="floating-badge-count">0</span>
+        </button>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+</body>
+</html>
